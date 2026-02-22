@@ -1,0 +1,827 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CalF — Calisthenics Force</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0c0f;
+      --bg-2: #111317;
+      --panel: rgba(18, 20, 26, 0.85);
+      --ink: #f5f7fb;
+      --muted: #a7abb6;
+      --accent: #8cff2f;
+      --accent-2: #35ff89;
+      --border: rgba(255, 255, 255, 0.08);
+      --shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Montserrat", system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 15%, rgba(140, 255, 47, 0.12), transparent 40%),
+        radial-gradient(circle at 85% 5%, rgba(53, 255, 137, 0.1), transparent 40%),
+        linear-gradient(135deg, #0b0c0f 0%, #111317 55%, #0b0c0f 100%);
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(1200px, 92vw);
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(12px);
+      background: rgba(9, 10, 12, 0.6);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      padding: 18px 0;
+    }
+
+    .logo {
+      font-weight: 800;
+      letter-spacing: 1px;
+      font-size: 1.3rem;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      color: var(--muted);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .lang-toggle {
+      border: 1px solid var(--border);
+      background: rgba(20, 22, 28, 0.8);
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .hero {
+      position: relative;
+      padding: 80px 0 60px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 4vw, 4rem);
+      margin: 0 0 16px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 12px 20px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--accent);
+      color: #061009;
+      box-shadow: 0 12px 24px rgba(140, 255, 47, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 28px rgba(140, 255, 47, 0.35);
+    }
+
+    .btn.secondary {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--ink);
+      box-shadow: none;
+    }
+
+    .hero-card {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(0.1) contrast(1.05);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(10, 12, 16, 0.1) 0%, rgba(10, 12, 16, 0.8) 90%);
+    }
+
+    .hero-badge {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      background: rgba(10, 12, 16, 0.7);
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .hero-badge strong {
+      color: var(--accent);
+    }
+
+    section {
+      padding: 60px 0;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      max-width: 720px;
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel h3 {
+      margin-top: 0;
+    }
+
+    .benefits {
+      display: grid;
+      gap: 12px;
+    }
+
+    .benefit {
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(12, 14, 18, 0.7);
+      border: 1px solid var(--border);
+    }
+
+    .programs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .program-card {
+      display: grid;
+      gap: 12px;
+    }
+
+    .program-card .tag {
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .program-card button {
+      align-self: start;
+    }
+
+    .pricing-checkout {
+      margin-top: 8px;
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(12, 14, 18, 0.7);
+      border: 1px solid var(--border);
+      display: grid;
+      gap: 10px;
+    }
+
+    .pricing-checkout .checkout-note {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.4;
+    }
+
+    .pricing-checkout stripe-buy-button {
+      width: 100%;
+    }
+
+    .request-form {
+      display: none;
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    form {
+      display: grid;
+      gap: 12px;
+    }
+
+    input, select, textarea {
+      background: rgba(12, 14, 18, 0.8);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--ink);
+      font-family: inherit;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .exercise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+    }
+
+    .exercise-card {
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(12, 14, 18, 0.75);
+      border: 1px solid var(--border);
+    }
+
+    .exercise-card h4 {
+      margin: 0 0 8px;
+      color: var(--accent);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .contact-note {
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    footer {
+      padding: 30px 0 50px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .socials span {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      background: rgba(12, 14, 18, 0.7);
+      color: var(--accent);
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-up.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="logo">Cal<span>F</span></div>
+      <nav class="nav-links">
+        <a href="#home" data-i18n="navHome">Home</a>
+        <a href="#programs" data-i18n="navPrograms">Programs</a>
+        <a href="#pricing" data-i18n="navPricing">Pricing</a>
+        <a href="#exercises" data-i18n="navExercises">Exercises</a>
+        <a href="#about" data-i18n="navAbout">About</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
+        <button class="lang-toggle" id="langToggle">English 🇬🇧</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="fade-up">
+          <h1 data-i18n="heroTitle">Build Strength With Your Own Body.</h1>
+          <p data-i18n="heroSubtitle">Calisthenics uses bodyweight exercises to create powerful, athletic strength. Train anywhere and build full-body control.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#programs" data-i18n="startNow">Start Now</a>
+            <a class="btn secondary" href="#about" data-i18n="learnMore">Learn More</a>
+          </div>
+        </div>
+        <div class="hero-card fade-up">
+          <img src="https://i.postimg.cc/133VCpHx/Chat-GPT-Image-19-fevr-2026-a-18-33-21.png" alt="Calisthenics athlete">
+          <div class="hero-overlay"></div>
+          <div class="hero-badge">
+            <div data-i18n="heroBadge">Train anywhere. <strong>No equipment needed.</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="fade-up">
+          <h2 class="section-title" data-i18n="aboutTitle">About Calisthenics</h2>
+          <p class="section-subtitle" data-i18n="aboutSubtitle">Calisthenics is a training method using bodyweight movements to build functional strength, mobility, and endurance. It emphasizes control, balance, and athletic power.</p>
+        </div>
+        <div class="about-grid">
+          <div class="panel fade-up">
+            <h3 data-i18n="aboutWhatTitle">What it is</h3>
+            <p data-i18n="aboutWhatBody">Calisthenics blends strength and skill. Moves like push-ups, pull-ups, and dips scale from beginner to advanced, shaping a strong, flexible body.</p>
+            <p data-i18n="aboutWhatBody2">Train indoors or outdoors, with progressions that match your level.</p>
+          </div>
+          <div class="panel fade-up">
+            <h3 data-i18n="aboutBenefitsTitle">Benefits</h3>
+            <div class="benefits">
+              <div class="benefit" data-i18n="benefit1">Strength, mobility, and endurance in one system.</div>
+              <div class="benefit" data-i18n="benefit2">No equipment needed, just your bodyweight.</div>
+              <div class="benefit" data-i18n="benefit3">Improves posture, core stability, and athletic power.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="programs">
+      <div class="container">
+        <div class="fade-up">
+          <h2 class="section-title" data-i18n="programsTitle">Programs</h2>
+          <p class="section-subtitle" data-i18n="programsSubtitle">Structured training blocks designed for your current level. Request a program and get a tailored plan.</p>
+        </div>
+        <div class="programs">
+          <div class="panel program-card fade-up">
+            <div class="tag" data-i18n="beginnerTitle">Beginner Program</div>
+            <p data-i18n="beginnerDesc">Build foundations, movement quality, and confidence.</p>
+            <p data-i18n="beginnerDuration"><strong>Duration:</strong> 6 weeks</p>
+            <p data-i18n="beginnerGoals"><strong>Goals:</strong> Master push-ups, assisted pull-ups, core stability.</p>
+            <button class="btn secondary request-btn" data-program="Beginner">Request Program</button>
+            <div class="request-form">
+              <form class="program-request" data-email="calfpersonalcoach@gmail.com">
+                <input name="name" type="text" placeholder="Name" required>
+                <input name="email" type="email" placeholder="Email" required>
+                <select name="level" required>
+                  <option value="Beginner">Beginner</option>
+                  <option value="Intermediate">Intermediate</option>
+                  <option value="Advanced">Advanced</option>
+                </select>
+                <textarea name="message" placeholder="Message" required></textarea>
+                <button class="btn" type="submit">Send Request</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="panel program-card fade-up">
+            <div class="tag" data-i18n="intermediateTitle">Intermediate Program</div>
+            <p data-i18n="intermediateDesc">Increase volume, control, and skill progressions.</p>
+            <p data-i18n="intermediateDuration"><strong>Duration:</strong> 8 weeks</p>
+            <p data-i18n="intermediateGoals"><strong>Goals:</strong> Pull-ups, dips, L-sit work, strength endurance.</p>
+            <button class="btn secondary request-btn" data-program="Intermediate">Request Program</button>
+            <div class="request-form">
+              <form class="program-request" data-email="calfpersonalcoach@gmail.com">
+                <input name="name" type="text" placeholder="Name" required>
+                <input name="email" type="email" placeholder="Email" required>
+                <select name="level" required>
+                  <option value="Intermediate">Intermediate</option>
+                  <option value="Beginner">Beginner</option>
+                  <option value="Advanced">Advanced</option>
+                </select>
+                <textarea name="message" placeholder="Message" required></textarea>
+                <button class="btn" type="submit">Send Request</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="panel program-card fade-up">
+            <div class="tag" data-i18n="advancedTitle">Advanced Program</div>
+            <p data-i18n="advancedDesc">Master skills, power, and advanced body control.</p>
+            <p data-i18n="advancedDuration"><strong>Duration:</strong> 10 weeks</p>
+            <p data-i18n="advancedGoals"><strong>Goals:</strong> Muscle-up, front lever prep, explosive strength.</p>
+            <button class="btn secondary request-btn" data-program="Advanced">Request Program</button>
+            <div class="request-form">
+              <form class="program-request" data-email="calfpersonalcoach@gmail.com">
+                <input name="name" type="text" placeholder="Name" required>
+                <input name="email" type="email" placeholder="Email" required>
+                <select name="level" required>
+                  <option value="Advanced">Advanced</option>
+                  <option value="Beginner">Beginner</option>
+                  <option value="Intermediate">Intermediate</option>
+                </select>
+                <textarea name="message" placeholder="Message" required></textarea>
+                <button class="btn" type="submit">Send Request</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container">
+        <div class="fade-up">
+          <h2 class="section-title" data-i18n="pricingTitle">Pricing</h2>
+          <p class="section-subtitle" data-i18n="pricingSubtitle">Start free, then unlock ongoing coaching and support.</p>
+        </div>
+        <div class="programs">
+          <div class="panel program-card fade-up">
+            <div class="tag" data-i18n="pricingFreeTitle">1st Program Request</div>
+            <p data-i18n="pricingFreePrice"><strong>Free</strong></p>
+            <p data-i18n="pricingFreeDesc">Perfect to discover CalF and get your first plan.</p>
+          </div>
+          <div class="panel program-card fade-up">
+            <div class="tag" data-i18n="pricingProTitle">Coaching Membership</div>
+            <p data-i18n="pricingProPrice"><strong>9,99 € / month</strong></p>
+            <p data-i18n="pricingProDesc">Includes a personal assistant that follows your progress, gives you tips, and answers all your questions.</p>
+            <div class="pricing-checkout">
+              <stripe-buy-button
+                buy-button-id="buy_btn_1T3EV7BB5e0E8D8uNffzSe6s"
+                publishable-key="pk_live_51T3BOzBB5e0E8D8uknvasibqsk6UUi4yRurYFMUdEvv87AuCjyAIdh4y0hi03NdCTi5Wha3wKT6JgTJSnRBOJ9Sn00WDKEEagN"
+              >
+              </stripe-buy-button>
+              <p class="checkout-note" data-i18n="pricingCheckoutNote">Secure checkout powered by Stripe.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="exercises">
+      <div class="container">
+        <div class="fade-up">
+          <h2 class="section-title" data-i18n="exercisesTitle">Exercises</h2>
+          <p class="section-subtitle" data-i18n="exercisesSubtitle">A foundation of key movements that build full-body power.</p>
+        </div>
+        <div class="exercise-grid">
+          <div class="exercise-card fade-up">
+            <h4>Push-ups</h4>
+            <p data-i18n="exPushups">Difficulty: Beginner · Muscles: Chest, shoulders, triceps.</p>
+          </div>
+          <div class="exercise-card fade-up">
+            <h4>Pull-ups</h4>
+            <p data-i18n="exPullups">Difficulty: Intermediate · Muscles: Back, biceps, core.</p>
+          </div>
+          <div class="exercise-card fade-up">
+            <h4>Dips</h4>
+            <p data-i18n="exDips">Difficulty: Intermediate · Muscles: Chest, shoulders, triceps.</p>
+          </div>
+          <div class="exercise-card fade-up">
+            <h4>Squats</h4>
+            <p data-i18n="exSquats">Difficulty: Beginner · Muscles: Legs, glutes, core.</p>
+          </div>
+          <div class="exercise-card fade-up">
+            <h4>Plank</h4>
+            <p data-i18n="exPlank">Difficulty: Beginner · Muscles: Core, shoulders.</p>
+          </div>
+          <div class="exercise-card fade-up">
+            <h4>Muscle-up</h4>
+            <p data-i18n="exMuscleup">Difficulty: Advanced · Muscles: Back, chest, arms, core.</p>
+          </div>
+          <div class="exercise-card fade-up">
+            <h4>Front Lever</h4>
+            <p data-i18n="exFrontLever">Difficulty: Advanced · Muscles: Back, lats, core.</p>
+          </div>
+          <div class="exercise-card fade-up">
+            <h4>Back Lever</h4>
+            <p data-i18n="exBackLever">Difficulty: Advanced · Muscles: Back, shoulders, core.</p>
+          </div>
+          <div class="exercise-card fade-up">
+            <h4>Planche</h4>
+            <p data-i18n="exPlanche">Difficulty: Advanced · Muscles: Shoulders, chest, core.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="fade-up">
+          <h2 class="section-title" data-i18n="contactTitle">Contact</h2>
+          <p class="section-subtitle" data-i18n="contactSubtitle">Send us your request and we will respond within 48 hours.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="panel fade-up">
+            <form action="mailto:calfpersonalcoach@gmail.com" method="post" enctype="text/plain">
+              <input name="name" type="text" placeholder="Name" required>
+              <input name="email" type="email" placeholder="Email" required>
+              <textarea name="message" placeholder="Message" required></textarea>
+              <button class="btn" type="submit">Send</button>
+            </form>
+          </div>
+          <div class="panel fade-up">
+            <h3 data-i18n="contactInfoTitle">Get in touch</h3>
+            <p class="contact-note" data-i18n="contactInfoBody">Whether you are a beginner or advanced athlete, we will guide you with a program that fits your goals and schedule.</p>
+            <p class="contact-note"><strong>Email:</strong> <a href="mailto:calfpersonalcoach@gmail.com">calfpersonalcoach@gmail.com</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>© 2026 CalF – All Rights Reserved</div>
+    </div>
+  </footer>
+
+  <script async src="https://js.stripe.com/v3/buy-button.js"></script>
+
+  <script>
+    const translations = {
+      en: {
+        navHome: "Home",
+        navPrograms: "Programs",
+        navPricing: "Pricing",
+        navExercises: "Exercises",
+        navAbout: "About",
+        navContact: "Contact",
+        heroTitle: "Build Strength With Your Own Body.",
+        heroSubtitle: "Calisthenics uses bodyweight exercises to create powerful, athletic strength. Train anywhere and build full-body control.",
+        startNow: "Start Now",
+        learnMore: "Learn More",
+        heroBadge: "Train anywhere. <strong>No equipment needed.</strong>",
+        aboutTitle: "About Calisthenics",
+        aboutSubtitle: "Calisthenics is a training method using bodyweight movements to build functional strength, mobility, and endurance. It emphasizes control, balance, and athletic power.",
+        aboutWhatTitle: "What it is",
+        aboutWhatBody: "Calisthenics blends strength and skill. Moves like push-ups, pull-ups, and dips scale from beginner to advanced, shaping a strong, flexible body.",
+        aboutWhatBody2: "Train indoors or outdoors, with progressions that match your level.",
+        aboutBenefitsTitle: "Benefits",
+        benefit1: "Strength, mobility, and endurance in one system.",
+        benefit2: "No equipment needed, just your bodyweight.",
+        benefit3: "Improves posture, core stability, and athletic power.",
+        programsTitle: "Programs",
+        programsSubtitle: "Structured training blocks designed for your current level. Request a program and get a tailored plan.",
+        pricingTitle: "Pricing",
+        pricingSubtitle: "Start free, then unlock ongoing coaching and support.",
+        pricingFreeTitle: "1st Program Request",
+        pricingFreePrice: "<strong>Free</strong>",
+        pricingFreeDesc: "Perfect to discover CalF and get your first plan.",
+        pricingProTitle: "Coaching Membership",
+        pricingProPrice: "<strong>9,99 € / month</strong>",
+        pricingProDesc: "Includes a personal assistant that follows your progress, gives you tips, and answers all your questions.",
+        pricingCheckoutNote: "Secure checkout powered by Stripe.",
+        beginnerTitle: "Beginner Program",
+        beginnerDesc: "Build foundations, movement quality, and confidence.",
+        beginnerDuration: "<strong>Duration:</strong> 6 weeks",
+        beginnerGoals: "<strong>Goals:</strong> Master push-ups, assisted pull-ups, core stability.",
+        intermediateTitle: "Intermediate Program",
+        intermediateDesc: "Increase volume, control, and skill progressions.",
+        intermediateDuration: "<strong>Duration:</strong> 8 weeks",
+        intermediateGoals: "<strong>Goals:</strong> Pull-ups, dips, L-sit work, strength endurance.",
+        advancedTitle: "Advanced Program",
+        advancedDesc: "Master skills, power, and advanced body control.",
+        advancedDuration: "<strong>Duration:</strong> 10 weeks",
+        advancedGoals: "<strong>Goals:</strong> Muscle-up, front lever prep, explosive strength.",
+        exercisesTitle: "Exercises",
+        exercisesSubtitle: "A foundation of key movements that build full-body power.",
+        exPushups: "Difficulty: Beginner · Muscles: Chest, shoulders, triceps.",
+        exPullups: "Difficulty: Intermediate · Muscles: Back, biceps, core.",
+        exDips: "Difficulty: Intermediate · Muscles: Chest, shoulders, triceps.",
+        exSquats: "Difficulty: Beginner · Muscles: Legs, glutes, core.",
+        exPlank: "Difficulty: Beginner · Muscles: Core, shoulders.",
+        exMuscleup: "Difficulty: Advanced · Muscles: Back, chest, arms, core.",
+        exFrontLever: "Difficulty: Advanced · Muscles: Back, lats, core.",
+        exBackLever: "Difficulty: Advanced · Muscles: Back, shoulders, core.",
+        exPlanche: "Difficulty: Advanced · Muscles: Shoulders, chest, core.",
+        contactTitle: "Contact",
+        contactSubtitle: "Send us your request and we will respond within 48 hours.",
+        contactInfoTitle: "Get in touch",
+        contactInfoBody: "Whether you are a beginner or advanced athlete, we will guide you with a program that fits your goals and schedule."
+      },
+      fr: {
+        navHome: "Accueil",
+        navPrograms: "Programmes",
+        navPricing: "Tarifs",
+        navExercises: "Exercices",
+        navAbout: "À propos",
+        navContact: "Contact",
+        heroTitle: "Construisez votre force avec votre propre corps.",
+        heroSubtitle: "La callisthénie utilise le poids du corps pour développer une force athlétique. Entraînez-vous partout et gagnez un contrôle total.",
+        startNow: "Commencer",
+        learnMore: "En savoir plus",
+        heroBadge: "Entraînez-vous partout. <strong>Sans équipement.</strong>",
+        aboutTitle: "À propos de la callisthénie",
+        aboutSubtitle: "La callisthénie est une méthode d'entraînement au poids du corps qui développe force, mobilité et endurance. Elle met l'accent sur le contrôle, l'équilibre et la puissance.",
+        aboutWhatTitle: "Qu'est-ce que c'est",
+        aboutWhatBody: "La callisthénie combine force et technique. Des mouvements comme les pompes, tractions et dips évoluent du niveau débutant à avancé.",
+        aboutWhatBody2: "Entraînez-vous en intérieur ou en extérieur avec des progressions adaptées.",
+        aboutBenefitsTitle: "Bénéfices",
+        benefit1: "Force, mobilité et endurance dans un seul système.",
+        benefit2: "Aucun équipement nécessaire, uniquement le poids du corps.",
+        benefit3: "Améliore la posture, la stabilité du centre et la puissance athlétique.",
+        programsTitle: "Programmes",
+        programsSubtitle: "Des blocs d'entraînement structurés selon votre niveau. Demandez un programme personnalisé.",
+        pricingTitle: "Tarifs",
+        pricingSubtitle: "Commencez gratuitement, puis accédez au coaching et au suivi.",
+        pricingFreeTitle: "1ère demande de programme",
+        pricingFreePrice: "<strong>Gratuit</strong>",
+        pricingFreeDesc: "Idéal pour découvrir CalF et obtenir votre premier plan.",
+        pricingProTitle: "Abonnement Coaching",
+        pricingProPrice: "<strong>9,99 € / mois</strong>",
+        pricingProDesc: "Inclut un assistant personnel qui suit vos progrès, vous donne des conseils et répond à toutes vos questions.",
+        pricingCheckoutNote: "Paiement sécurisé via Stripe.",
+        beginnerTitle: "Programme Débutant",
+        beginnerDesc: "Développer les bases, la qualité de mouvement et la confiance.",
+        beginnerDuration: "<strong>Durée :</strong> 6 semaines",
+        beginnerGoals: "<strong>Objectifs :</strong> Maîtriser les pompes, tractions assistées, gainage.",
+        intermediateTitle: "Programme Intermédiaire",
+        intermediateDesc: "Augmenter le volume, le contrôle et les progressions techniques.",
+        intermediateDuration: "<strong>Durée :</strong> 8 semaines",
+        intermediateGoals: "<strong>Objectifs :</strong> Tractions, dips, travail du L-sit, endurance de force.",
+        advancedTitle: "Programme Avancé",
+        advancedDesc: "Maîtriser les skills, la puissance et le contrôle du corps.",
+        advancedDuration: "<strong>Durée :</strong> 10 semaines",
+        advancedGoals: "<strong>Objectifs :</strong> Muscle-up, préparation front lever, force explosive.",
+        exercisesTitle: "Exercices",
+        exercisesSubtitle: "Un socle de mouvements clés pour construire une puissance globale.",
+        exPushups: "Difficulté : Débutant · Muscles : pectoraux, épaules, triceps.",
+        exPullups: "Difficulté : Intermédiaire · Muscles : dos, biceps, sangle abdominale.",
+        exDips: "Difficulté : Intermédiaire · Muscles : pectoraux, épaules, triceps.",
+        exSquats: "Difficulté : Débutant · Muscles : jambes, fessiers, gainage.",
+        exPlank: "Difficulté : Débutant · Muscles : centre, épaules.",
+        exMuscleup: "Difficulté : Avancé · Muscles : dos, pectoraux, bras, centre.",
+        exFrontLever: "Difficulté : Avancé · Muscles : dos, dorsaux, centre.",
+        exBackLever: "Difficulté : Avancé · Muscles : dos, épaules, centre.",
+        exPlanche: "Difficulté : Avancé · Muscles : épaules, pectoraux, centre.",
+        contactTitle: "Contact",
+        contactSubtitle: "Envoyez-nous votre demande et nous répondrons sous 48 heures.",
+        contactInfoTitle: "Contactez-nous",
+        contactInfoBody: "Que vous soyez débutant ou avancé, nous vous guiderons avec un programme adapté à vos objectifs et à votre emploi du temps."
+      }
+    };
+
+    const toggle = document.getElementById("langToggle");
+    let currentLang = "en";
+
+    function applyTranslations(lang) {
+      const items = document.querySelectorAll("[data-i18n]");
+      items.forEach((item) => {
+        const key = item.getAttribute("data-i18n");
+        if (translations[lang][key]) {
+          item.innerHTML = translations[lang][key];
+        }
+      });
+      toggle.textContent = lang === "en" ? "English 🇬🇧" : "Français 🇫🇷";
+    }
+
+    toggle.addEventListener("click", () => {
+      currentLang = currentLang === "en" ? "fr" : "en";
+      applyTranslations(currentLang);
+    });
+
+    const requestButtons = document.querySelectorAll(".request-btn");
+    requestButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const panel = btn.closest(".program-card");
+        const form = panel.querySelector(".request-form");
+        form.style.display = form.style.display === "block" ? "none" : "block";
+      });
+    });
+
+    const programForms = document.querySelectorAll(".program-request");
+    programForms.forEach((form) => {
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const email = form.dataset.email;
+        const name = form.querySelector("input[name='name']").value.trim();
+        const userEmail = form.querySelector("input[name='email']").value.trim();
+        const level = form.querySelector("select[name='level']").value;
+        const message = form.querySelector("textarea[name='message']").value.trim();
+        if (!name || !userEmail || !message) return;
+
+        const subject = `Program chosen: ${level}`;
+        const body = `Name: ${name}\nEmail: ${userEmail}\nProgram: ${level}\n\nDescription:\n${message}`;
+        const mailto = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        window.location.href = mailto;
+      });
+    });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in-view");
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+
+    document.querySelectorAll(".fade-up").forEach((el) => observer.observe(el));
+    applyTranslations(currentLang);
+  </script>
+</body>
+</html>
